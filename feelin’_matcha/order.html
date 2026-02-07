@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order | Feelin'Matcha</title>
+    <link rel="stylesheet" href="order.css" />
+  </head>
+
+  <body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+      <div class="logo">feelin'matcha</div>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="order.html" class="active">Order</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- ===== ORDER PAGE ===== -->
+    <div id="orderPage">
+      <!-- MENU -->
+      <section class="menu-section">
+        <h2>Our Matcha Menu</h2>
+
+        <div class="menu-grid">
+          <div class="menu-card">
+            <h3>Matcha Oreo</h3>
+            <span>Rp 25.000</span>
+            <button onclick="addToCart('Matcha Oreo', 25000)">Add</button>
+          </div>
+
+          <div class="menu-card">
+            <h3>Hot Pure Matcha</h3>
+            <span>Rp 20.000</span>
+            <button onclick="addToCart('Hot Pure Matcha', 20000)">Add</button>
+          </div>
+
+          <div class="menu-card">
+            <h3>Matcha Latte</h3>
+            <span>Rp 22.000</span>
+            <button onclick="addToCart('Matcha Latte', 22000)">Add</button>
+          </div>
+
+          <div class="menu-card">
+            <h3>Matcha Pistachio</h3>
+            <span>Rp 28.000</span>
+            <button onclick="addToCart('Matcha Pistachio', 28000)">Add</button>
+          </div>
+
+          <div class="menu-card">
+            <h3>Matcha Mochi</h3>
+            <span>Rp 24.000</span>
+            <button onclick="addToCart('Matcha Mochi', 24000)">Add</button>
+          </div>
+
+          <div class="menu-card">
+            <h3>Matcha Cookies</h3>
+            <span>Rp 18.000</span>
+            <button onclick="addToCart('Matcha Cookies', 18000)">Add</button>
+          </div>
+
+          <div class="menu-card">
+            <h3>Matcha Mille Crepe</h3>
+            <span>Rp 30.000</span>
+            <button onclick="addToCart('Matcha Mille Crepe', 30000)">
+              Add
+            </button>
+          </div>
+
+          <div class="menu-card">
+            <h3>Matcha Ice Blend</h3>
+            <span>Rp 26.000</span>
+            <button onclick="addToCart('Matcha Ice Blend', 26000)">Add</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CART -->
+      <section class="cart-container">
+        <h2>🛒 Keranjang</h2>
+        <div id="cart-items"></div>
+
+        <h3>Total: Rp <span id="total-price">0</span></h3>
+
+        <h3>Pilih Pembayaran</h3>
+        <select id="payment">
+          <option value="QRIS">QRIS</option>
+          <option value="Cash">Cash</option>
+        </select>
+
+        <button class="checkout-btn" onclick="checkout()">
+          Bayar Sekarang
+        </button>
+        <div
+          id="order-message"
+          style="margin-top: 15px; padding: 10px; display: none"
+        ></div>
+      </section>
+    </div>
+
+    <script>
+      // Inisialisasi cart jika belum ada
+      if (!localStorage.getItem("cart")) {
+        localStorage.setItem("cart", JSON.stringify([]));
+      }
+
+      let cart = JSON.parse(localStorage.getItem("cart"));
+
+      // Fungsi untuk menampilkan cart
+      function displayCart() {
+        const cartItems = document.getElementById("cart-items");
+        const totalPrice = document.getElementById("total-price");
+
+        cartItems.innerHTML = "";
+        let total = 0;
+
+        if (cart.length === 0) {
+          cartItems.innerHTML = "<p>Keranjang kosong</p>";
+          totalPrice.textContent = "0";
+          return;
+        }
+
+        cart.forEach((item, index) => {
+          const itemElement = document.createElement("div");
+          itemElement.className = "cart-item";
+          itemElement.innerHTML = `
+                    <span>${item.name}</span>
+                    <span>Rp ${item.price.toLocaleString()}</span>
+                    <button onclick="removeFromCart(${index})">Hapus</button>
+                `;
+          cartItems.appendChild(itemElement);
+          total += item.price;
+        });
+
+        totalPrice.textContent = total.toLocaleString();
+      }
+
+      // Fungsi untuk menambahkan item ke cart
+      function addToCart(name, price) {
+        cart.push({ name, price });
+        localStorage.setItem("cart", JSON.stringify(cart));
+        displayCart();
+        showMessage(`${name} telah ditambahkan ke keranjang!`, "success");
+      }
+
+      // Fungsi untuk menghapus item dari cart
+      function removeFromCart(index) {
+        const removedItem = cart[index].name;
+        cart.splice(index, 1);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        displayCart();
+        showMessage(`${removedItem} telah dihapus dari keranjang`, "info");
+      }
+
+      // Fungsi checkout
+      function checkout() {
+        if (cart.length === 0) {
+          showMessage(
+            "Keranjang kosong! Tambahkan item terlebih dahulu.",
+            "error",
+          );
+          return;
+        }
+
+        const payment = document.getElementById("payment").value;
+        const total = cart.reduce((sum, item) => sum + item.price, 0);
+
+        // Simulasi proses pembayaran
+        showMessage(
+          `Pesanan berhasil! Total: Rp ${total.toLocaleString()}<br>
+                Metode Pembayaran: ${payment}<br>
+                Silakan lakukan pembayaran. Pesanan akan diproses setelah pembayaran.`,
+          "success",
+        );
+
+        // Reset cart setelah checkout
+        cart = [];
+        localStorage.setItem("cart", JSON.stringify([]));
+        displayCart();
+      }
+
+      // Fungsi untuk menampilkan pesan
+      function showMessage(message, type) {
+        const messageDiv = document.getElementById("order-message");
+        messageDiv.innerHTML = message;
+        messageDiv.style.display = "block";
+        messageDiv.className = `message-${type}`;
+
+        // Hilangkan pesan setelah 5 detik
+        setTimeout(() => {
+          messageDiv.style.display = "none";
+        }, 5000);
+      }
+
+      // Tampilkan cart saat halaman dimuat
+      document.addEventListener("DOMContentLoaded", displayCart);
+    </script>
+  </body>
+</html>

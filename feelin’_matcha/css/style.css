@@ -1,0 +1,147 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: #e6f1eb;
+  color: #1e2b25;
+}
+
+/*NAVBAR*/
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 16px 48px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: rgba(34, 70, 57, 0.65);
+  backdrop-filter: blur(8px);
+
+  border-bottom: 2px solid rgba(143, 206, 175, 0.7);
+  z-index: 1000;
+}
+
+/* BRAND KIRI */
+.brand {
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #f1f8f4;
+}
+
+.brand span {
+  color: #9ed6b8;
+}
+
+/* MENU KANAN */
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 18px; /* ⬅️ JARAK DIPERKECIL */
+}
+
+.nav-menu a {
+  text-decoration: none;
+  color: #f0f7f3;
+  font-size: 15px;
+  font-weight: 500;
+
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.nav-menu a:hover,
+.nav-menu .active {
+  background: rgba(158, 214, 184, 0.35);
+  color: #ffffff;
+}
+
+/* HOME */
+.home {
+  height: 100vh;
+  background: url("../img/img_header1.jpg") center / cover no-repeat;
+  position: relative;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 80px;
+}
+
+.home-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(28, 52, 43, 0.45);
+}
+
+/* KOTAK TENGAH */
+.home-box {
+  position: relative;
+  z-index: 2;
+
+  width: 700px;
+  max-width: 90%;
+  padding: 40px 52px;
+
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 22px;
+
+  border: 3px solid #7ec7a6;
+
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.3),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+
+  text-align: center;
+}
+
+.home-box h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #13241c;
+}
+
+.home-box p {
+  margin-top: 14px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #2f5c4d;
+  letter-spacing: 0.6px;
+}
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 60px;
+  background: #7f9f8a; /* hijau matcha */
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 600;
+  color: #f5f7f4;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #eef3ee;
+  font-size: 15px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: 0.3s;
+}

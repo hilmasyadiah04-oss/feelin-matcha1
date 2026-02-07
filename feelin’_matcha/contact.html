@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact | Feelin'Matcha</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/contact.css" />
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="brand">Feelin’<span>Matcha</span></div>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="order.html">Order</a></li>
+        <li><a class="active" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-page">
+      <h2>Find Us & Say Hi!</h2>
+      <div class="divider"></div>
+
+      <div class="contact-grid">
+        <div class="contact-photo">
+          <img src="img/img_maps.jpg" alt="Lokasi Kedai Feelin’Matcha" />
+        </div>
+
+        <!-- INFO & FORM -->
+        <div class="contact-info">
+          <div class="info-box">
+            <h3>Our Address</h3>
+            <p>📍 Jl. Matcha No. 7, Green City</p>
+          </div>
+
+          <div class="info-box">
+            <h3>Phone</h3>
+            <p>📞 0812-7777-8888</p>
+          </div>
+
+          <div class="info-box">
+            <h3>Instagram</h3>
+            <p>📸 @feelinmatcha.id</p>
+          </div>
+
+          <!-- FORM KIRIM PESAN -->
+          <form class="contact-form">
+            <input type="text" placeholder="Nama kamu" required />
+            <input type="email" placeholder="Email kamu" required />
+            <textarea placeholder="Tulis pesanmu..." required></textarea>
+            <button type="submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 Feelin'Matcha — crafted with love 🍵</p>
+    </footer>
+
+    <script>
+      const contactForm = document.querySelector(".contact-form");
+      contactForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        alert("Message sent! We'll get back to you soon");
+        contactForm.reset();
+      });
+    </script>
+  </body>
+</html>
